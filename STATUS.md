@@ -1,55 +1,29 @@
-# BlockEntity Ray: สถานะโปรเจกต์
+# Development status
 
-อัปเดต 31 ธ.ค. 2026 จากการอ่านโค้ด, jar และ log ที่เหลืออยู่
+Last updated 31 December 2026.
 
-- **สถานะ:** **ใช้งานได้** แต่ jar ของ 1.20.1 ยังไม่เคยถูกเปิดในเกม
-- **ทำงานที่:** ฝั่ง client
-- **โค้ดปัจจุบันใช้กับ:** Minecraft 1.20.1 / Fabric Loader 0.16.14 ขึ้นไป / Fabric API / Java 17
+**Status:** Working, but the 1.20.1 build has no record of being tested in game.
 
-## Feature
+## Testing
 
-- กด `F12` เปิด/ปิดโหมดตรวจ
-- แสดงกรอบสีเขียวตรงช่องที่บล็อกจะถูกวาง
-- มุมซ้ายล่างบอกว่ามี entity อะไรขวางอยู่ในช่องนั้นบ้าง อย่างละกี่ตัว
-- ระหว่างเปิดโหมด จะวาง ทุบ ใช้บล็อก ใช้ entity หรือเปิดกระเป๋าไม่ได้ และมือจะดูว่างเปล่า เพื่อกันกดพลาด
+- Earlier code loaded a world on 1.21.11 and 26.1.2
+- The current code builds in Docker (checked 31 December 2026)
+- "Loaded a world" means the game started with the mod and entered a world. Each feature was not retested one by one
 
-## ข้อจำกัดและ bug ที่พบ
+## Next steps
 
-- `F12` อาจชนกับปุ่มถ่ายภาพหน้าจอของ Steam เปลี่ยนได้ในหน้า Controls
-- ชื่อหมวดในหน้า Controls แสดงเป็นรหัสดิบ เพราะ key ในไฟล์ภาษา (`key.category.blockentity-ray.controls`) ไม่ตรงกับในโค้ด (`key.categories.blockentity-ray`)
-- คำอธิบาย mod ยังเป็นข้อความ template
+1. Test the 1.20.1 build in game
+2. Rename the language key `key.category.blockentity-ray.controls` to `key.categories.blockentity-ray` so the Controls screen shows the category name
+3. Replace the template description in `fabric.mod.json`
 
-## ทดสอบถึงไหนแล้ว
+## Building
 
-- โค้ดรุ่นก่อนถูกรันบน 1.21.11 และ 26.1.2 และเข้าโลกได้ในเครื่อง dev
-- **ไม่พบ log ว่า 1.20.1 เคยถูกเปิดในเกม**
-- โค้ดปัจจุบัน build ผ่านใน Docker (31 ธ.ค. 2026)
-- "เข้าโลกได้" หมายถึงเกมเปิดและโหลด mod ผ่าน ยังไม่ได้ทดสอบทีละ feature ซ้ำในรอบนี้
-
-## ไฟล์ jar (อยู่ในหน้า Releases)
-
-| Release | Minecraft | Loader | Java | หมายเหตุ |
-|---|---|---|---|---|
-| `v2.0.0-mc1.20.1` | 1.20.1 เท่านั้น | ≥0.16.14 | 17 | **ตรงกับโค้ดปัจจุบัน** |
-| `v2.0.0-mc1.21.11` | 1.21.11 เท่านั้น | ≥0.18.1 | 21 | ไม่มีซอร์สของรุ่นนี้เหลือ มีแต่ jar |
-
-สองไฟล์นี้เลขเวอร์ชันเดียวกันแต่ใช้แทนกันไม่ได้
-
-## กลับมาพัฒนาต่อ
-
-ต้องใช้ JDK 17 หรือ build ผ่าน Docker โดยไม่ต้องลง Java:
+You need JDK 17. To build without installing Java, use Docker:
 
 ```bash
 docker run --rm -v "$PWD":/project -w /project eclipse-temurin:17-jdk sh gradlew build --no-daemon
 ```
 
-ไฟล์ที่ใช้งานคือ `build/libs/blockentity-ray-2.0.0.jar` ไฟล์ที่ลงท้าย `-sources` หรือ `-dev` เอาไปใส่โฟลเดอร์ `mods` ไม่ได้
+The mod is written to `build/libs/`. Files ending in `-sources.jar` are not for the `mods` folder.
 
-เปลี่ยนเวอร์ชัน Minecraft, loader, Fabric API และเลข mod ได้ที่ `gradle.properties` และต้องแก้ `depends` ใน `src/main/resources/fabric.mod.json` ให้ตรงกัน
-
-`gradle.properties` เดิมชี้ `org.gradle.java.home` ไปที่ path ของ Windows ซึ่งใช้บน Linux ไม่ได้ จึงเอาบรรทัดนั้นออกแล้ว (31 ธ.ค. 2026)
-
-## สิ่งที่ควรทำต่อ
-
-1. เปิด 1.20.1 ในเกมจริงหนึ่งรอบ
-2. แก้ key ในไฟล์ภาษา และแก้ `description`
+The Minecraft, loader, Fabric API and mod versions are set in `gradle.properties`. Keep `depends` in `src/main/resources/fabric.mod.json` in line with them.

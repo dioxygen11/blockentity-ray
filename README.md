@@ -2,8 +2,6 @@
 
 A client-side Fabric mod that shows which entities are in the space where you want to place a block.
 
-mod ฝั่ง client ที่บอกว่ามี entity อะไรขวางช่องที่จะวางบล็อก ([อ่านภาษาไทย](#ภาษาไทย))
-
 ## Features
 
 - Press `F12` to turn the overlay on or off. You can change the key in Controls
@@ -44,18 +42,7 @@ You need JDK 17.
 
 The mod is written to `build/libs/`.
 
-Development notes are in [STATUS.md](STATUS.md) (Thai).
-
-## ภาษาไทย
-
-mod ฝั่ง client ที่บอกว่ามี entity อะไรขวางช่องที่จะวางบล็อก
-
-- กด `F12` เปิด/ปิด เปลี่ยนปุ่มได้ในหน้า Controls
-- กรอบสีเขียวแสดงช่องที่บล็อกจะถูกวาง
-- มุมซ้ายล่างบอกชื่อและจำนวน entity ในช่องนั้น
-- ระหว่างเปิดอยู่จะวาง ทุบ ใช้ของ หรือเปิดกระเป๋าไม่ได้ เพื่อกันกดพลาด
-
-**วิธีลง:** ลง Fabric Loader แล้วโหลดไฟล์ `.jar` ที่ตรงกับเวอร์ชัน Minecraft จาก [Releases](https://github.com/dioxygen11/blockentity-ray/releases) ไปใส่ในโฟลเดอร์ `mods` พร้อม Fabric API ข้อจำกัดและแผนพัฒนาอยู่ใน [STATUS.md](STATUS.md)
+Development notes are in [STATUS.md](STATUS.md).
 
 ## License
 
