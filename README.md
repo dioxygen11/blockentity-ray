@@ -59,4 +59,4 @@ mod ฝั่ง client ที่บอกว่ามี entity อะไรข
 
 ## License
 
-[CC0 1.0](LICENSE)
+[MIT](LICENSE)
